@@ -1,0 +1,47 @@
+@Title "Home | ATOM Framework";
+@Description "Experience the speed of ATOM. Server-side rendering, instant interactions, and zero-config deployment.";
+
+@Meta { 
+  name: "keywords", 
+  content: "atom, framework, speed, full-stack" 
+};
+
+import confetti from 'canvas-confetti';
+@Resource DB from './db';
+
+@Flow Actions {
+  celebrate: function() { 
+    // Run a little celebration animation
+    confetti({
+      particleCount: 50,
+      spread: 70,
+      origin: { y: 0.6 }
+    });
+  }
+};
+
+@View {
+  const [count, setCount] = useState(0);
+
+  return div([
+    div([
+      Image({ 
+        src: "/atom-icon.svg", 
+        alt: "ATOM Logo", 
+        width: 100, 
+        height: 100,
+        className: "mb-6 drop-shadow-lg" 
+      }),
+      h1("ATOM V2", { className: "text-6xl font-black text-gray-800 mb-4 tracking-tight" }),
+      p("Build faster. Ship sooner.", { className: "text-xl text-gray-500 mb-8 font-medium" }),
+      
+      button("Click Me (" + count + ")", { 
+        className: "bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full shadow-lg transition-all transform hover:scale-105 active:scale-95",
+        onclick: () => {
+            setCount(count + 1);
+            Actions.celebrate();
+        } 
+      })
+    ], { className: "flex flex-col items-center justify-center py-20 min-h-[80vh]" })
+  ]);
+}
